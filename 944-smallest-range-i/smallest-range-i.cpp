@@ -1,8 +1,12 @@
 class Solution {
 public:
     int smallestRangeI(vector<int>& nums, int k) {
-        sort(nums.begin(),nums.end());
+        int mini = INT_MAX, maxi=INT_MIN;
+        for(int i=0;i<(int)nums.size();i++){
+            if(nums[i]<mini) mini = nums[i];
+            if(nums[i]>maxi) maxi = nums[i];
+        }
 
-        return (nums[nums.size()-1]-nums[0]-(2*k))<0?0:nums[nums.size()-1]-nums[0]-(2*k);
+        return (maxi-mini-(2*k))<0?0:maxi-mini-(2*k);
     }
 };
